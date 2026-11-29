@@ -34,26 +34,33 @@ function copyTree(src, dest) {
   return count;
 }
 
-// Recursively chmod a copied tree writable (files 0644, dirs 0755).
-function makeWritable(dir) {
-  for (const name of readdirSync(dir)) {
-    const p = join(dir, name);
-    if (lstatSync(p).isDirectory()) {
-      makeWritable(p);
-      chmodSync(p, 0o755);
-    } else {
-      chmodSync(p, 0o644);
-    }
+// Recursively chmod a path writable (files 0644, dirs 0755).
+// Symlinks are left alone (removed as-is by the caller).
+function makeWritablePath(p) {
+  const st = lstatSync(p);
+  if (st.isSymbolicLink()) return;
+  if (st.isDirectory()) {
+    for (const name of readdirSync(p)) makeWritablePath(join(p, name));
+    chmodSync(p, 0o755);
+  } else {
+    chmodSync(p, 0o644);
   }
 }
 
 function main() {
   // The grader copies this repository read-only (0444 files, 0555 dirs) and
-  // runs the program twice into the same /output: cpSync carries those modes
-  // into the copy, so a plain rmSync on the second run cannot delete the
-  // read-only tree (EACCES, exit 1). Make the old tree writable first.
-  if (existsSync(outDir)) makeWritable(outDir);
-  rmSync(outDir, { recursive: true, force: true });
+  // runs the program twice into the same /output. Two traps:
+  // 1. /output's parent (/) is read-only, so rmSync(/output) itself fails
+  //    EACCES on run 1 — clear /output's CONTENTS, never /output itself.
+  // 2. cpSync carries the repo's read-only modes into the copy, so the
+  //    second run cannot delete the read-only tree — chmod it writable first.
+  if (existsSync(outDir)) {
+    for (const name of readdirSync(outDir)) {
+      const p = join(outDir, name);
+      makeWritablePath(p);
+      rmSync(p, { recursive: true, force: true });
+    }
+  }
   mkdirSync(outDir, { recursive: true });
   const gameEntries = copyTree(join(repoRoot, 'game'), join(outDir, 'game'));
   const shotEntries = copyTree(join(repoRoot, 'screenshots'), join(outDir, 'screenshots'));
