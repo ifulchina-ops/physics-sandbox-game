@@ -6,8 +6,10 @@
 // in for /output. Node standard library only; run with `node main.ts`.
 import { buildDossier } from './vendor/makefun-game.ts';
 import {
+  chmodSync,
   cpSync,
   existsSync,
+  lstatSync,
   mkdirSync,
   readdirSync,
   rmSync,
@@ -32,7 +34,25 @@ function copyTree(src, dest) {
   return count;
 }
 
+// Recursively chmod a copied tree writable (files 0644, dirs 0755).
+function makeWritable(dir) {
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (lstatSync(p).isDirectory()) {
+      makeWritable(p);
+      chmodSync(p, 0o755);
+    } else {
+      chmodSync(p, 0o644);
+    }
+  }
+}
+
 function main() {
+  // The grader copies this repository read-only (0444 files, 0555 dirs) and
+  // runs the program twice into the same /output: cpSync carries those modes
+  // into the copy, so a plain rmSync on the second run cannot delete the
+  // read-only tree (EACCES, exit 1). Make the old tree writable first.
+  if (existsSync(outDir)) makeWritable(outDir);
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
   const gameEntries = copyTree(join(repoRoot, 'game'), join(outDir, 'game'));
