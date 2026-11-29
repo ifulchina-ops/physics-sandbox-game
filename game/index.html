@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — 2D Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🧱 TUMBLEWORKS</div>
+    <div class="mode-tabs">
+      <button id="mode-sandbox" class="tab active">Sandbox</button>
+      <button id="mode-demo" class="tab">Demolition</button>
+    </div>
+    <div id="hud">
+      <span id="hud-score">Toppled 0 / 0</span>
+      <span id="hud-shots">Shots 5</span>
+      <span id="hud-bodies">Bodies 0</span>
+      <span id="hud-fps">60 fps</span>
+    </div>
+  </header>
+
+  <div id="toolbar" role="toolbar" aria-label="Build tools">
+    <div class="tool-group" data-group="spawn">
+      <button class="tool active" data-tool="ball" title="Ball (B)">⚽ Ball</button>
+      <button class="tool" data-tool="box" title="Box (X)">⬛ Box</button>
+      <button class="tool" data-tool="plank" title="Plank (P)">🪵 Plank</button>
+      <button class="tool" data-tool="triangle" title="Triangle (T)">🔺 Triangle</button>
+      <button class="tool" data-tool="spring" title="Spring / rope (S)">〰️ Spring</button>
+      <button class="tool" data-tool="wind" title="Wind gust (W)">💨 Wind</button>
+      <button class="tool" data-tool="bomb" title="Bomb (E)">💣 Bomb</button>
+      <button class="tool" data-tool="erase" title="Erase (Del)">🧽 Erase</button>
+    </div>
+    <div class="tool-group" data-group="material">
+      <label>Material
+        <select id="material">
+          <option value="wood">Wood</option>
+          <option value="metal">Metal · heavy</option>
+          <option value="rubber">Rubber · bouncy</option>
+          <option value="glass">Glass · fragile</option>
+        </select>
+      </label>
+    </div>
+    <div class="tool-group sliders">
+      <label>Gravity <input id="gravity" type="range" min="0" max="200" value="100"> <span id="gravity-val">1.0×</span></label>
+      <label>Bounciness <input id="bounce" type="range" min="0" max="100" value="40"> <span id="bounce-val">0.40</span></label>
+    </div>
+    <div class="tool-group" data-group="sim">
+      <button id="btn-pause" title="Pause / resume (Space)">⏸ Pause</button>
+      <button id="btn-step" title="Step one frame (.)">⏭ Step</button>
+      <button id="btn-clear" title="Clear all (C)">🗑 Clear</button>
+      <button id="btn-preset" title="Load a preset scene (L)">🏗 Preset</button>
+    </div>
+  </div>
+
+  <div id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+    <div id="toast"></div>
+    <div id="help">
+      Drag to throw · Click to spawn · Right-drag a spring between two points ·
+      Keys: B ball, X box, P plank, T triangle, S spring, W wind, E bomb,
+      Space pause, C clear, L preset, 1–4 demolition levels
+    </div>
+  </div>
+
+  <footer id="statusbar">
+    <span id="status">Ready — pick a tool and click the canvas.</span>
+    <span id="level-name">Free play</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

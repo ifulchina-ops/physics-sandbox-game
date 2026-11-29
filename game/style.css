@@ -1,0 +1,64 @@
+/* Tumbleworks — warm workshop look, chunky toolbar, readable HUD. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  background: #1d2733;
+  color: #eef3f7;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+}
+#app { display: flex; flex-direction: column; height: 100vh; }
+#topbar {
+  display: flex; align-items: center; gap: 16px;
+  padding: 8px 14px; background: #141c26; border-bottom: 2px solid #0c1219;
+}
+.brand { font-weight: 800; letter-spacing: 2px; font-size: 18px; color: #ffd166; }
+.mode-tabs { display: flex; gap: 6px; }
+.tab {
+  background: #243447; color: #dfe9f2; border: 1px solid #3a4f66;
+  padding: 6px 14px; border-radius: 999px; cursor: pointer; font-weight: 700;
+}
+.tab.active { background: #ffd166; color: #231f00; border-color: #ffd166; }
+#hud { margin-left: auto; display: flex; gap: 14px; font-variant-numeric: tabular-nums; }
+#hud span {
+  background: #0c1219; padding: 4px 10px; border-radius: 6px;
+  border: 1px solid #2b3d52; color: #bfe3ff;
+}
+#toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+  padding: 8px 14px; background: #22303f; border-bottom: 2px solid #0c1219;
+}
+.tool-group { display: flex; align-items: center; gap: 6px; }
+.tool-group.sliders { gap: 16px; }
+.tool, #toolbar button {
+  background: #31465c; color: #eef3f7; border: 1px solid #4a6178;
+  padding: 7px 11px; border-radius: 8px; cursor: pointer; font-weight: 600;
+}
+.tool:hover, #toolbar button:hover { background: #3d5a74; }
+.tool.active { background: #ffd166; color: #231f00; border-color: #ffd166; }
+#toolbar select, #toolbar input[type="range"] { accent-color: #ffd166; }
+#toolbar select {
+  background: #31465c; color: #eef3f7; border: 1px solid #4a6178;
+  border-radius: 6px; padding: 5px;
+}
+#toolbar label { display: flex; align-items: center; gap: 6px; color: #cfe0ee; }
+#stage { position: relative; flex: 1; min-height: 0; background: #87b5d6; }
+#game { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+#toast {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+  background: rgba(12, 18, 25, 0.88); color: #ffd166; font-weight: 700;
+  padding: 8px 16px; border-radius: 999px; pointer-events: none;
+  opacity: 0; transition: opacity 0.25s;
+}
+#toast.show { opacity: 1; }
+#help {
+  position: absolute; left: 10px; bottom: 8px; max-width: 640px;
+  background: rgba(12, 18, 25, 0.72); color: #dbe8f3; font-size: 12px;
+  padding: 6px 10px; border-radius: 8px; pointer-events: none; line-height: 1.5;
+}
+#statusbar {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 6px 14px; background: #141c26; border-top: 2px solid #0c1219;
+  color: #9fb6c9; font-size: 13px;
+}
+#level-name { color: #ffd166; font-weight: 700; }
